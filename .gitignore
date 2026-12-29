@@ -1,0 +1,16 @@
+node_modules/
+dist/
+!/frontend/dist/
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.vite/
+.vite-temp/
+*.local
+*.log
+*.tmp
+*.swp
+.DS_Store
