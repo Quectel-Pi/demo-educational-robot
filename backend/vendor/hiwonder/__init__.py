@@ -1,0 +1,1 @@
+"""Vendored Hiwonder controller SDK; importing this package opens no devices."""

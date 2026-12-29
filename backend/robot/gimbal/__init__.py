@@ -1,0 +1,1 @@
+"""Independent gimbal controls; importing does not open hardware."""

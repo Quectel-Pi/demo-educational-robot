@@ -1,0 +1,99 @@
+{
+  "format": "quectel-m2-blockly",
+  "version": 1,
+  "blocklyVersion": "13.5.1",
+  "savedAt": "2026-12-11T09:57:16.685Z",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "text_print",
+          "id": "NBz6^?l;*2#uCBk,hYp*",
+          "x": 42,
+          "y": 42,
+          "inputs": {
+            "TEXT": {
+              "shadow": {
+                "type": "text",
+                "id": "TER]3l1i=7+ZD0V3qy)3",
+                "fields": {
+                  "TEXT": "你好，M2！开始我的第一次探索。"
+                }
+              }
+            }
+          },
+          "next": {
+            "block": {
+              "type": "controls_repeat_ext",
+              "id": "T)YnoRNT_lxRe+h.No^0",
+              "inputs": {
+                "TIMES": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "iMO;n;1#!_WU#L;b@9*y",
+                    "fields": {
+                      "NUM": 3
+                    }
+                  }
+                },
+                "DO": {
+                  "block": {
+                    "type": "robot_forward",
+                    "id": "z~:#cCW%ce4Ftr+t%lv+",
+                    "fields": {
+                      "POWER": 50,
+                      "SECONDS": 0.5
+                    },
+                    "next": {
+                      "block": {
+                        "type": "robot_turn_right",
+                        "id": "wwTjlkPW9!8uSe7{|riv",
+                        "fields": {
+                          "POWER": 40,
+                          "SECONDS": 0.3
+                        },
+                        "next": {
+                          "block": {
+                            "type": "robot_wait",
+                            "id": "SblHs4a|wn#}rkp|U7ds",
+                            "fields": {
+                              "SECONDS": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "robot_stop",
+                  "id": "46A:z(R8;rSOB$DpktdB",
+                  "next": {
+                    "block": {
+                      "type": "text_print",
+                      "id": "n?_,gob;Bz8%qFw#BAh?",
+                      "inputs": {
+                        "TEXT": {
+                          "shadow": {
+                            "type": "text",
+                            "id": "Um(Jd#GCn`9L5Pvp}I/r",
+                            "fields": {
+                              "TEXT": "探索完成，做得真棒！"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

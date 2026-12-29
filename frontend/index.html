@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#176d65" />
+    <title>Quectel Pi M2 · 机器人创作实验室</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Quectel Pi M2 首页" data-i18n-aria="page.home">
+          <span class="brand-mark" aria-hidden="true">Q<span>·</span></span>
+          <span><strong>Quectel Pi M2</strong><small><span data-i18n="page.subtitle">机器人创作实验室</span><b> / </b>BLOCKLY LAB<b> / </b><span data-i18n="page.mode">图形化编程</span></small></span>
+        </a>
+        <nav class="toolbar" aria-label="项目操作" data-i18n-aria="page.toolbar">
+          <button id="run" class="button primary"><span aria-hidden="true">▶</span> <span data-i18n="button.run">运行</span></button>
+          <button id="stop" class="button" disabled><span aria-hidden="true">■</span> <span data-i18n="button.stop">停止</span></button>
+          <span class="toolbar-divider"></span>
+          <button id="run-simulation" class="button" data-i18n="hardware.simulate">离线模拟</button>
+          <button id="save" class="button" data-i18n="button.save">保存</button>
+          <button id="load" class="button" data-i18n="button.load">加载</button>
+          <button id="clear" class="button danger" data-i18n="button.clear">清空</button>
+          <button id="language-toggle" class="button language-toggle" data-i18n-aria="button.language" aria-label="切换界面语言（当前：中文）"><span lang="zh-CN">ZH</span><span aria-hidden="true"> / </span><span lang="en">EN</span></button>
+        </nav>
+      </header>
+
+      <main class="studio">
+        <section class="editor-panel panel" aria-label="图形化编程工作区" data-i18n-aria="page.workspace">
+          <div class="panel-heading editor-heading">
+            <div><span class="eyebrow">WORKSPACE</span><h1><span data-i18n="page.heading">让想法，动起来</span><span class="heading-dot" data-i18n="page.punctuation">。</span></h1></div>
+            <div class="editor-tools"><span id="block-count" class="pill">0 块积木</span><button id="reset-view" class="text-button" data-i18n="button.fit">适应画布</button><button id="reset-layout" class="text-button" data-i18n="button.resetLayout">恢复布局</button></div>
+          </div>
+          <div class="workspace-wrap"><div id="blockly-workspace"></div><div class="canvas-label" aria-hidden="true">QUECTEL <span>×</span> MAKE IT MOVE</div></div>
+          <footer class="editor-footer"><span><span class="mini-dot"></span><span data-i18n="page.hint">拖拽积木 · 拼接逻辑 · 探索运动</span></span><span data-i18n="page.zoomHint">滚轮缩放 / 拖动画布</span></footer>
+        </section>
+
+        <div id="column-splitter" class="layout-splitter column-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整工作区与右侧面板宽度" data-i18n-aria="layout.columns"></div>
+        <aside class="inspector" aria-label="代码与模拟运行" data-i18n-aria="page.inspector">
+          <section class="code-panel panel">
+            <div class="panel-heading">
+              <div class="vision-tabs" role="tablist" data-i18n-aria="guide.tabs">
+                <button id="tab-guide" type="button" role="tab" aria-selected="false" aria-controls="guide-pane" tabindex="-1" data-i18n="guide.tab">课程解析</button>
+                <button id="tab-python" type="button" role="tab" aria-selected="true" aria-controls="python-pane" data-i18n="code.title">Python 代码</button>
+                <button id="tab-camera" type="button" role="tab" aria-selected="false" aria-controls="camera-pane" tabindex="-1" data-i18n="vision.tab">摄像头</button>
+                <button id="tab-ultrasonic" type="button" role="tab" aria-selected="false" aria-controls="ultrasonic-pane" tabindex="-1" data-i18n="ultrasonic.tab">传感器</button>
+                <button id="tab-lighting" type="button" role="tab" aria-selected="false" aria-controls="lighting-pane" tabindex="-1" data-i18n="inspector.lights">灯光</button>
+                <button id="tab-buzzer" type="button" role="tab" aria-selected="false" aria-controls="buzzer-pane" tabindex="-1" data-i18n="buzzer.tab">蜂鸣器</button>
+              </div>
+              <button id="copy-code" class="text-button" data-i18n="button.copy">复制</button>
+            </div>
+            <div id="guide-pane" class="guide-pane" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden></div>
+            <div id="python-pane" class="python-pane" role="tabpanel" aria-labelledby="tab-python">
+            <div class="code-filename"><span class="python-dot"></span>robot_program.py<span data-i18n="code.readonly">只读预览</span></div>
+            <pre id="code-preview" tabindex="0" aria-label="实时 Python 代码" data-i18n-aria="code.aria"><code id="python-code"></code></pre>
+            </div>
+            <div id="camera-pane" class="camera-pane" role="tabpanel" aria-labelledby="tab-camera" hidden></div>
+            <div id="ultrasonic-pane" class="ultrasonic-pane" role="tabpanel" aria-labelledby="tab-ultrasonic" hidden>
+              <h2 data-i18n="ultrasonic.title">超声波测距</h2>
+              <div class="ultrasonic-actions">
+                <button id="ultrasonic-start" type="button" class="button primary" data-i18n="ultrasonic.start" disabled>开始测距</button>
+                <button id="ultrasonic-stop" type="button" class="button" data-i18n="ultrasonic.stop" disabled>停止测距</button>
+                <button id="ultrasonic-retry" type="button" class="text-button" data-i18n="ultrasonic.retry">重新连接</button>
+              </div>
+              <p id="ultrasonic-status" class="ultrasonic-status" role="status"></p>
+              <p id="ultrasonic-error" class="ultrasonic-status" data-state="error" role="alert" hidden></p>
+              <dl class="ultrasonic-metrics">
+                <div class="ultrasonic-reading"><dt data-i18n="ultrasonic.distance">当前距离</dt><dd id="ultrasonic-distance">--</dd><dd id="ultrasonic-mm">--</dd><dd id="ultrasonic-reading-status">—</dd></div>
+                <div><dt data-i18n="ultrasonic.validity">通信状态</dt><dd id="ultrasonic-validity">—</dd></div>
+                <div><dt data-i18n="ultrasonic.rate">采样频率</dt><dd id="ultrasonic-rate">—</dd></div>
+                <div><dt data-i18n="ultrasonic.time">数据更新时间</dt><dd id="ultrasonic-time">--</dd></div>
+              </dl>
+              <section class="ultrasonic-lights" aria-labelledby="ultrasonic-light-title">
+                <h2 id="ultrasonic-light-title" data-i18n="ultrasonic.lightTitle">超声波模块灯光</h2>
+                <div class="lighting-row">
+                  <label><span data-i18n="lighting.target">控制对象</span>
+                    <select id="ultrasonic-light-target"><option value="all" data-i18n="lighting.light.all">全部</option><option value="1" data-i18n="lighting.light.1">1 号灯</option><option value="2" data-i18n="lighting.light.2">2 号灯</option></select>
+                  </label>
+                  <label><span data-i18n="lighting.color">颜色</span> <input id="ultrasonic-light-color" type="color" value="#ffffff"></label>
+                </div>
+                <div class="lighting-row">
+                  <button id="ultrasonic-light-on" type="button" class="button" data-i18n="ultrasonic.lightOn" disabled>开启白灯</button>
+                  <button id="ultrasonic-light-apply" type="button" class="button primary" data-i18n="ultrasonic.lightApply" disabled>应用颜色</button>
+                  <button id="ultrasonic-light-off" type="button" class="button" data-i18n="ultrasonic.lightOff" disabled>关闭灯光</button>
+                </div>
+                <dl class="ultrasonic-metrics">
+                  <div><dt data-i18n="lighting.light.1">1 号灯</dt><dd id="ultrasonic-light-1">—</dd></div>
+                  <div><dt data-i18n="lighting.light.2">2 号灯</dt><dd id="ultrasonic-light-2">—</dd></div>
+                </dl>
+                <p id="ultrasonic-light-error" class="ultrasonic-status" data-state="error" role="alert" hidden></p>
+              </section>
+            </div>
+            <div id="lighting-pane" class="lighting-pane" role="tabpanel" aria-labelledby="tab-lighting" hidden>
+              <h2 data-i18n="lighting.tab">灯光</h2>
+              <p id="lighting-source"></p>
+              <dl class="lighting-states">
+                <div><dt data-i18n="lighting.light.1">1 号灯</dt><dd id="lighting-state-1" class="lighting-swatch"></dd></div>
+                <div><dt data-i18n="lighting.light.2">2 号灯</dt><dd id="lighting-state-2" class="lighting-swatch"></dd></div>
+              </dl>
+              <form id="lighting-form">
+                <div class="lighting-row">
+                  <label><span data-i18n="lighting.target">控制对象</span>
+                    <select id="lighting-target"><option value="1" data-i18n="lighting.light.1">1 号灯</option><option value="2" data-i18n="lighting.light.2">2 号灯</option><option value="all" data-i18n="lighting.light.all">全部</option></select>
+                  </label>
+                  <label><span data-i18n="lighting.color">颜色</span><input id="lighting-color" type="color" value="#ff0000"></label>
+                </div>
+                <div id="lighting-presets" class="lighting-row"></div>
+                <div class="lighting-row">
+                  <label>R <input id="lighting-R" type="number" min="0" max="255" step="1" value="255" required></label>
+                  <label>G <input id="lighting-G" type="number" min="0" max="255" step="1" value="0" required></label>
+                  <label>B <input id="lighting-B" type="number" min="0" max="255" step="1" value="0" required></label>
+                </div>
+                <label class="lighting-option"><span data-i18n="lighting.brightness">亮度</span><input id="lighting-brightness" type="range" min="0" max="100" value="100"><output id="lighting-percent"></output></label>
+                <p><span data-i18n="lighting.preview">待发送颜色</span> <output id="lighting-preview" class="lighting-swatch"></output></p>
+                <div class="lighting-row">
+                  <button id="lighting-apply" type="submit" class="button primary" data-i18n="lighting.apply">设置颜色</button>
+                  <button id="lighting-off" type="button" class="button" data-i18n="lighting.off">关闭所选灯光</button>
+                  <button id="lighting-off-all" type="button" class="button" data-i18n="lighting.offAll">关闭全部灯光</button>
+                </div>
+              </form>
+              <p id="lighting-error" role="status" hidden></p>
+            </div>
+            <div id="buzzer-pane" class="lighting-pane" role="tabpanel" aria-labelledby="tab-buzzer" hidden>
+              <h2 data-i18n="buzzer.tab">蜂鸣器</h2>
+              <form id="buzzer-form" novalidate>
+                <div class="lighting-row">
+                  <label><span data-i18n="buzzer.mode">响铃模式</span>
+                    <select id="buzzer-mode"><option value="intermittent" data-i18n="buzzer.intermittent">间歇响铃</option><option value="continuous" data-i18n="buzzer.continuous">持续响铃</option></select>
+                  </label>
+                  <label><span data-i18n="buzzer.freq">频率（Hz）</span><input id="buzzer-freq" type="number" min="1" max="65535" step="1" value="1000" required></label>
+                </div>
+                <div id="buzzer-pattern">
+                  <div class="lighting-row">
+                    <label><span data-i18n="buzzer.on_time">响铃（秒）</span><input id="buzzer-on_time" type="number" min="0.001" step="any" value="0.2" required></label>
+                    <label><span data-i18n="buzzer.off_time">间隔（秒）</span><input id="buzzer-off_time" type="number" min="0" step="any" value="0.2" required></label>
+                    <label><span data-i18n="buzzer.repeat">重复次数</span><input id="buzzer-repeat" type="number" min="0" max="65535" step="1" value="1" aria-describedby="buzzer-repeat-help" required></label>
+                  </div>
+                  <p id="buzzer-repeat-help" data-i18n="buzzer.repeatHelp">重复次数为 0 时一直重复间歇响铃。</p>
+                </div>
+                <div class="lighting-row">
+                  <button id="buzzer-start" type="submit" class="button primary" data-i18n="buzzer.start">开始响铃</button>
+                  <button id="buzzer-stop" type="button" class="button" data-i18n="buzzer.stop">停止响铃</button>
+                </div>
+              </form>
+              <p id="buzzer-error" role="status" hidden></p>
+            </div>
+          </section>
+          <div id="row-splitter" class="layout-splitter row-splitter" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整代码区与运行终端高度" data-i18n-aria="layout.rows"></div>
+          <section class="log-panel panel">
+            <div class="panel-heading"><div class="section-title"><span class="section-icon">&gt;_</span><h2 data-i18n="terminal.title">运行终端</h2></div><button id="clear-log" class="text-button" data-i18n="button.clearLog">清除日志</button></div>
+            <div class="robot-state"><div class="robot-avatar" aria-hidden="true">▣</div><div><strong id="robot-action">机器人已就绪</strong><span id="robot-detail">麦克纳姆轮底盘 / 等待指令</span><span id="run-status">就绪</span></div><span id="run-mode" class="sim-badge">M2</span></div>
+            <div id="logs" role="log" aria-label="运行日志" data-i18n-aria="terminal.aria" aria-live="polite" tabindex="0"><div class="log-empty" data-i18n="terminal.emptyHint">运行程序后，日志将显示在这里。</div></div>
+            <div class="terminal-footer"><span id="step-count">0 条日志</span></div>
+          </section>
+        </aside>
+      </main>
+      <footer class="page-footer"><span data-i18n="page.footer">面向创造的机器人编程课堂</span></footer>
+    </div>
+    <input id="file-input" type="file" accept=".json,application/json" hidden />
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "demo-educational-robot",
+  "version": "1.0.0",
+  "description": "Quectel Pi M2 教育机器人 Blockly 图形化编程平台",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "blockly": "^13.5.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

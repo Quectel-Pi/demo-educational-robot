@@ -1,0 +1,51 @@
+{
+  "camera": {
+    "device": "/dev/v4l/by-id/usb-icSpring_icspring_camera-video-index0",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "fourcc": "YUYV"
+  },
+  "stale_s": 1.0,
+  "ball_follow": {
+    "kp": 0.8,
+    "ki": 0,
+    "kd": 2.5,
+    "deadzone_px": 10,
+    "max_output": 20,
+    "forward_output": 5,
+    "max_forward_output": 10
+  },
+  "detector": {
+    "size": [320, 240],
+    "min_area": 250,
+    "ranges": {
+      "red": {
+        "label": "红",
+        "draw_bgr": [0, 0, 255],
+        "min": [35, 155, 145],
+        "max": [245, 245, 235]
+      },
+      "green": {
+        "label": "绿",
+        "draw_bgr": [0, 255, 0],
+        "min": [35, 25, 145],
+        "max": [250, 108, 240]
+      },
+      "blue": {
+        "label": "蓝",
+        "draw_bgr": [255, 100, 0],
+        "min": [10, 130, 8],
+        "max": [225, 235, 100]
+      },
+      "yellow": {
+        "label": "黄",
+        "draw_bgr": [0, 255, 255],
+        "min": [80, 120, 165],
+        "max": [220, 165, 230],
+        "include_in_all": true,
+        "calibrated": true
+      }
+    }
+  }
+}
